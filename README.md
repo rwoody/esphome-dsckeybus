@@ -30,13 +30,13 @@ The following services are published to home assistant for use in various script
         alarm_trigger_fire: Trigger a fire alarm.
 	alarm_keypress_partition: Sends a string of characters to the alarm system to the selected partition
         set_zone_fault: Triggers a open/close on one of the zone emulator virtual zones
-	set_panel_time: Set the time on your panel. For the esp32 on. Automatically syncs the time with an nntp server.
+	set_panel_time: Set the time on your panel. For the esp32 on. Automatically syncs the time with an NTP server.
 	set_panel_time_manual: Set the time on your panel directly.
     
     
 These are similar services to those provided by the Envisalink Home Assistant integration (which requires a more expensive Envisalink interface board to be installed in your alarm system panel). See: https://www.home-assistant.io/integrations/envisalink/
 
-A new feature of the firmware is the ability to emulate multiple PC5108 zone adapaters to give you up to 64 zones if your system supports it. Example configuration to add emulation of zones 17-24 in the dscalarm.yaml file.  
+A new feature of the firmware is the ability to emulate multiple PC5108 zone adapaters to give you up to 64 zones if your system supports it. Example configuration to add emulation of zones 17-24 in the DscAlarm.yaml file.  
 
 Example config: 
 ```
@@ -196,7 +196,7 @@ alarm_control_panel:
 ```	 
 
 ## Custom Alarm Panel Card
-I've added a sample lovelace alarm-panel card copied from the repository at https://github.com/GalaxyGateway/HA-Cards. I've customized it to work with this ESP library's services.   I've also added two new text fields that will be used by the card to display the panel prompts the same way a real keypad does. To configure the card, just place the `alarm-keypad-card.js` and `*.mp3` files from the ha_keypad_card folder into the `/config/www` directory of your homeassistant installation and add a new resource in your lovelace configuration pointing to `/local/alarm-keypad-card.js`. <br>
+I've added a sample lovelace alarm-panel card copied from the repository at https://github.com/GalaxyGateway/HA-Cards. I've customized it to work with this ESP library's services.   I've also added two new text fields that will be used by the card to display the panel prompts the same way a real keypad does. To configure the card, just place the `alarm-keypad-card.js` and `*.mp3` files from the ha_cards folder into the `/config/www` directory of your homeassistant installation and add a new resource in your lovelace configuration pointing to `/local/alarm-keypad-card.js`. <br>
 Add a reference to alarm-keypad-card.js in Lovelace. There’s two ways to do that:<br>
 1. Using UI:  go to settings (cog icon bottom left in sidebar menu), click on 'dashboards', click on top right 3 dots option then on Resources,
   bottom right 'add resource' option, in window, paste the url as '/local/alarm-keypad-card.js?id=1', select javascript module.
@@ -373,7 +373,7 @@ Command payload to set an alarm state: {"state":"&lt;alarmstate&gt;","partition"
 
 Sensor data will follow the HA MQTT discovery format. See here for details: https://www.home-assistant.io/docs/mqtt/discovery/
 
-If you prefer to use Arduino instead of ESPHome, I've also provided an Arduino example sketch in the mqtt_example folder.  Follow the instructions at the top of the file.
+If you prefer to use Arduino instead of ESPHome, I've also provided an Arduino example sketch in the Mqtt_Example folder.  Follow the instructions at the top of the file.
 	
 ## Wiring
 ### Mosfet level converter version - recommended

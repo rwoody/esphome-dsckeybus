@@ -80,10 +80,10 @@ Just pick your favorite Python 3.x instance in Linux or Windows and run it. It r
 
 For a Linux install this script is best run in a virtual environment, or open this folder in PyCharm. After cloning or downloading this repo, switch to the Crack_Installer_Code directory and run python3 -m venv .venv, then activate the environment with source .venv/bin/activate 
 
-The are 2 dependencies for this script. First is `aiosseclient` and the other is `aiohttp`.
-You can install them with `pip3 install aiosseclient` and `pip3 install aiohttp`
+The script has 3 dependencies: `aiosseclient`, `aiohttp` and `requests`.
+You can install them with `pip3 install aiosseclient aiohttp requests`
 
-Change the `device_name` at the top of the crack_dsc_web.py script to the ESPHome device's name.
+Change the `esp_host` at the top of the crack_dsc_web.py script to the ESPHome device's address (e.g. http://dscalarm.local).
 
 You can configure a start and end code for the range of codes to test. This is useful if you want to stop and restart later.
 
